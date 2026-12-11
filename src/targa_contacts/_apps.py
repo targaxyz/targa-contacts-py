@@ -138,7 +138,7 @@ class Reader:
         if value is not None:
             return value, joined
         # Walk back over a handle to its "@", or to its start when joining
-        # words stand between: "anna_k on telegram".
+        # words stand between: "anna_k_demo on telegram".
         frm = at
         while frm > 0 and at - frm < 40:
             token = tokens[frm - 1]
@@ -191,7 +191,7 @@ class Reader:
             found = self.before(frm)
             if found is not None:
                 found_value, with_words = found
-                # "5551234567 line": a common word needs joining words.
+                # "2025550123 line": a common word needs joining words.
                 if with_words or (value is None and (cls != COMMON_WORD or invited)):
                     joined = True
                     value = found_value

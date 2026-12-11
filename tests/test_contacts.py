@@ -94,7 +94,7 @@ def test_allow_list():
     assert tc.find(text) != []
     assert tc.find_with(text, options) == []
     assert isinstance(options.allow.handles, tuple)
-    assert tc.find_with("mail a@sub.example.com or b@notexample.com", options)[0].value == "b@notexample.com"
+    assert tc.find_with("mail a@sub.example.com or b@notexample.org", options)[0].value == "b@notexample.org"
     assert tc.AllowList(handles="solo").handles == ("solo",)
 
 

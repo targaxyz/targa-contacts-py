@@ -149,7 +149,7 @@ class Reader:
         if start is None:
             return None
         local = ascii_lower(scan.written(start, at))
-        # "tom dot baker", "ana guion bajo 92".
+        # "test dot buyer", "demo guion bajo 92".
         for _ in range(3):
             found = self.mark_before(start)
             if found is None:
@@ -224,7 +224,7 @@ class Reader:
             return None
         local, start, spaced_letters = local_found
         labels = self.domain(at + at_len, at_mark == PLAIN)
-        # "look up @quiet.harbor": an @ glued to what follows starts a handle,
+        # "look up @quiet.harbordemo": an @ glued to what follows starts a handle,
         # unless a mail provider follows.
         tag = tokens[at].is_("@") and tokens[at].space and scan.glued(at + 1)
         if tag and not (labels and labels[0][0] in rules.providers):

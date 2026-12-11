@@ -8,4 +8,4 @@ All notable changes to this package. Versions follow [semantic versioning](https
 - Phone numbers in digits, in words, mixed or spaced digit by digit, with digits of any script, keycap emoji and circled digits; number words in English, Spanish, Portuguese, Russian and Chinese
 - Emails, plain and disguised; messenger apps (WhatsApp, Telegram, Signal, WeChat, LINE, Instagram, Snapchat, Kik) by name, invitation phrase or link
 - `Options` and `AllowList`; `labels()`
-- The Rust crate's rule files, corpora and outputs: the same findings on 4,934 inputs, checked by `tests/test_parity.py`
+- The Rust crate's rule files, corpora and outputs: the same findings on 4,932 inputs, checked by `tests/test_parity.py`

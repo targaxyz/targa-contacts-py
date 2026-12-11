@@ -63,5 +63,5 @@ def test_one_long_token_of_each_kind(c):
 
 
 def test_odd_strings_never_raise():
-    for text in ["", "\ud800", "a\udfff@b.com", "\x00" * 50, "\U0010ffff" * 10, "́" * 100, "@" + "_" * 100]:
+    for text in ["", "\ud800", "a\udfff@example.com", "\x00" * 50, "\U0010ffff" * 10, "́" * 100, "@" + "_" * 100]:
         tc.find(text)

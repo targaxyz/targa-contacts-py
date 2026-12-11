@@ -20,7 +20,7 @@ those.
 It is a port of the Rust crate
 [targa-contacts](https://github.com/targaxyz/targa-contacts-rs): the same rule
 files, and the same findings for the same text, down to the byte offsets in
-the JSON (checked on 4,934 inputs).
+the JSON (checked on 4,932 inputs).
 
 ## Install
 
