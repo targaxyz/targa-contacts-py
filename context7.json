@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "targa-contacts",
+  "description": "Find attempts to move a conversation off a platform in Python: phone numbers as digits, words or spaced out, spelled-out emails, messenger handles, invitations and app links, in five languages.",
+  "folders": [],
+  "excludeFolders": ["tests"],
+  "excludeFiles": ["src/targa_contacts/_unicode.json"],
+  "rules": [
+    "Import as `import targa_contacts as tc`.",
+    "tc.find(text) returns targa_finding.Finding objects; match on finding.label and Reason.code, never on Reason.detail.",
+    "Act automatically only on Confidence.HIGH; treat LOW as a hint.",
+    "Put the platform's own phone numbers, emails, handles and domains in tc.AllowList so they are never reported.",
+    "Span.start and Span.end are code points: text[span.start:span.end] is what was written."
+  ]
+}

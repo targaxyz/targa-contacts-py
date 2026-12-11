@@ -1,0 +1,40 @@
+# targa-contacts
+
+> Python library that finds attempts to move a conversation off a platform: phone numbers (digits, number words, mixed, spaced digit by digit, any digit script, keycap emoji), emails (plain and spelled out: "anna at gmail dot com", "(at)", "[dot]", arroba, собака, 艾特), and messenger handles, invitations and app links (WhatsApp, Telegram, Signal, WeChat, LINE, Instagram, Snapchat, Kik) in English, Spanish, Portuguese, Russian and Chinese. Built to stay quiet on prices, dates, order numbers. Returns targa_finding.Finding objects (label, plain value, span, confidence, reasons). Pure Python 3.10+, MIT. Install: `pip install targa-contacts`. Import: `import targa_contacts as tc`. Port of the Rust crate targa-contacts with identical output.
+
+## When to use it
+
+- A chat app, dating app, job board or marketplace wants to hold or flag messages and profiles that share a phone number, email or messenger handle.
+- You need contacts written to dodge a filter, not only plain ones.
+
+It does not validate phone numbers (no numbering plans) and reads one string at a time.
+
+## API
+
+- `tc.find(text) -> list[Finding]`: every contact, sorted by position, never overlapping. Each finding: `kind` Kind.CONTACT, `label` ("phone", "email", "handle", or an app: "whatsapp", "telegram", "signal", "wechat", "line", "instagram", "snapchat", "kik"), `value` (phone as digits with "+" when written; email lower-case; handle without "@"; "" for an invitation with no handle), `span` (`text[span.start:span.end]`), `confidence` (LOW < MEDIUM < HIGH), `reasons` (stable codes).
+- `tc.find_with(text, tc.Options(phones=True, emails=True, messengers=True, handles=True, min_confidence=tc.Confidence.LOW, allow=tc.AllowList(phones=(), emails=(), handles=(), domains=())))`.
+- `tc.labels()`, `tc.UNICODE_VERSION`. `Finding.to_dict()` gives the Rust crate's JSON.
+
+## Examples
+
+```python
+import targa_contacts as tc
+
+found = tc.find("call me on nine one two 555 0100 or anna (at) gmail (dot) com")
+[(f.label, f.value, f.confidence.value) for f in found]
+# [('phone', '9125550100', 'high'), ('email', 'anna@gmail.com', 'high')]
+
+tc.find("加我微信 abc_123")[0].label          # 'wechat'
+tc.find("order 4471902288317 ships on 2026-12-11 for $1,299.00")   # []
+
+# Hold a message when it shares a contact with high confidence.
+if any(f.confidence >= tc.Confidence.HIGH for f in tc.find(message)):
+    hold_for_review(message)
+```
+
+## Links
+
+- Source: https://github.com/targaxyz/targa-contacts-py
+- Rust: https://github.com/targaxyz/targa-contacts-rs
+- More open-source tools: https://targa.dev/developers
+- Built and used by Targa: https://targa.dev
