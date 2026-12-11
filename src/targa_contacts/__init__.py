@@ -4,18 +4,18 @@ Most romance, investment and job scams start the same way: "let's talk
 somewhere else". This package reads a message and returns every phone
 number, email address and messenger handle or invitation in it, including
 the ones written to get past a filter: digits as words, digits spaced out,
-"anna at gmail dot com", "add me on whatsapp", ``wa.me`` links.
+"sampleuser at gmail dot com", "add me on whatsapp", ``wa.me`` links.
 
 It works on plain strings and assumes no platform. Every result is a
 :class:`targa_finding.Finding` with a label, the contact in its plain form,
 where it sits in the text, how sure it is and why.
 
     >>> import targa_contacts as tc
-    >>> found = tc.find("call me on nine one two 555 0100 or anna (at) gmail (dot) com")
+    >>> found = tc.find("call me on nine one two 555 0100 or sampleuser (at) gmail (dot) com")
     >>> found[0].label, found[0].value, found[0].confidence.value
     ('phone', '9125550100', 'high')
     >>> found[1].label, found[1].value
-    ('email', 'anna@gmail.com')
+    ('email', 'sampleuser@gmail.com')
 
 A port of the Rust crate targa-contacts: the same rule files, the same
 findings, the same JSON.

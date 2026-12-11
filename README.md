@@ -8,7 +8,7 @@ Find attempts to move a conversation off your platform: phone numbers, emails an
 
 Most romance, investment and job scams start the same way: "let's talk
 somewhere else". The contact is rarely written plainly. It comes as "nine 1
-two 555 0100", "anna at gmail dot com", "add me on whatsapp", "v信 abc123".
+two 555 0100", "sampleuser at gmail dot com", "add me on whatsapp", "v信 abc123".
 This package reads a message and returns every contact in it with a label,
 the contact in plain form, where it sits, how sure it is and why.
 
@@ -20,7 +20,7 @@ those.
 It is a port of the Rust crate
 [targa-contacts](https://github.com/targaxyz/targa-contacts-rs): the same rule
 files, and the same findings for the same text, down to the byte offsets in
-the JSON (checked on 4,927 inputs).
+the JSON (checked on 4,934 inputs).
 
 ## Install
 
@@ -37,7 +37,7 @@ type shared by the Targa tools.
 ```python
 import targa_contacts as tc
 
-text = "call me on nine one two 555 0100 or anna (at) gmail (dot) com"
+text = "call me on nine one two 555 0100 or sampleuser (at) gmail (dot) com"
 found = tc.find(text)
 
 found[0].label, found[0].value      # ('phone', '9125550100')
@@ -45,7 +45,7 @@ found[0].confidence                 # Confidence.HIGH
 found[0].has_reason("mixed_digits_and_words")       # True
 text[found[0].span.start:found[0].span.end]         # 'nine one two 555 0100'
 
-found[1].label, found[1].value      # ('email', 'anna@gmail.com')
+found[1].label, found[1].value      # ('email', 'sampleuser@gmail.com')
 
 # An app name and its handle are one finding, labelled with the app.
 f = tc.find("加我微信 abc_123")[0]
@@ -75,7 +75,7 @@ targa-finding and are re-exported here. Every finding has
 | `label` | What is found |
 |---|---|
 | `phone` | A phone number in digits ("+1 (912) 555-0100", "912.555.0100"), in words ("nine one two five five five oh one hundred", "double five", "triple 0"), mixed ("nine 1 two 555 0100") or separated digit by digit ("5 5 5 - 0 1 0 0"). Digits of any script (fullwidth, Arabic-Indic and every other Unicode decimal digit), keycap emoji and circled digits. Number words in English, Spanish, Portuguese, Russian and Chinese (一二三, 零 〇, 幺). |
-| `email` | An email, plain or disguised: "anna at gmail dot com", "anna(at)gmail(dot)com", "anna [at] gmail [dot] com", "anna @ gmail . com", "a n n a @ gmail . com", arroba / punto / ponto, собака / точка, 艾特 / 点. |
+| `email` | An email, plain or disguised: "sampleuser at gmail dot com", "sampleuser(at)gmail(dot)com", "sampleuser [at] gmail [dot] com", "sampleuser @ gmail . com", "s a m p l e @ gmail . com", arroba / punto / ponto, собака / точка, 艾特 / 点. |
 | `whatsapp` `telegram` `signal` `wechat` `line` `instagram` `snapchat` `kik` | The app named with a handle or number ("my tg is @name", "wa: +1 912 555 0100", "微信 abc123", "912 555 0100 is my whatsapp"), an invitation ("add me on whatsapp", "加我微信", "напиши в вацап"), or the app's own link (`wa.me/…`, `t.me/…`, `signal.me/#p/…`, `line.me/ti/p/…`, `instagram.com/…`, `snapchat.com/add/…`, `kik.me/…`, `tg://resolve?domain=…`). Names include the slang and short forms people use: wa, tg, ig, insta, snap, sc, wx, vx, v信, 威信, тг, телега, ватсап, zap, wasap. |
 | `handle` | An @handle with no app named. |
 
@@ -155,7 +155,7 @@ addresses, numbers with thousands separators, ISBNs, counting ("1 2 3 4 5",
 "ten nine eight…") and digits glued to letters ("abc123", "v2") are not
 reported at all.
 
-Measured on the corpora in `tests/` (the Rust crate's, replayed unchanged;
+Measured on the corpora in `tests/data/` (from [targa-testdata](https://github.com/targaxyz/targa-testdata), the same files the Rust crate replays;
 the Python figures are the same as the Rust ones, finding for finding):
 
 | Corpus | Lines | Result |
@@ -219,7 +219,7 @@ of your own.
 The rules are data. They live under `src/targa_contacts/data/`, are the
 same files as the Rust crate's `data/`, and are checked when first loaded:
 a mistake raises an error that names the file. **Adding a language or an app
-needs no Python**: add or edit a file, add a line to a corpus under `tests/`,
+needs no Python**: add or edit a file, add a line to a corpus in targa-testdata (copied to `tests/data/`),
 run `pytest`.
 
 Phrases are matched word by word, whole words only, without regard to case;
@@ -283,7 +283,7 @@ list of path words that are not handles (`instagram.com/p/…` is a post).
 spaced dot; leave out endings that are ordinary words, such as "it" and
 "me") and `providers` (first labels of well-known mail hosts).
 
-**The corpora** under `tests/` are JSON arrays. A positive line is
+**The corpora** under `tests/data/` (synced from targa-testdata with its `tools/sync.py`) are JSON arrays. A positive line is
 `{"text", "lang", "trick", "expect": [{"label", "value"}]}`; an innocent line
 is `{"text", "lang", "why"}`. When you add a rule, add lines of both kinds.
 

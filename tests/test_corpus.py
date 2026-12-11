@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 
 
 def load(name):
-    return json.loads((HERE / name).read_text(encoding="utf-8"))
+    return json.loads((HERE / "data" / name).read_text(encoding="utf-8"))
 
 
 def alarms(name):

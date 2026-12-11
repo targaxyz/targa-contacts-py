@@ -344,7 +344,7 @@ class Reader:
         scan, tokens = self.scan, self.tokens
         if not tokens[at].is_("@") or not scan.glued(at + 1):
             return None
-        # "anna@gmail.com" is an email, not a handle.
+        # "sampleuser@gmail.com" is an email, not a handle.
         if at > 0 and scan.glued(at) and tokens[at - 1].kind in (WORD, DIGITS):
             return None
         found = scan.handle(at + 1)

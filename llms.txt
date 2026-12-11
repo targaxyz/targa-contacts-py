@@ -1,6 +1,6 @@
 # targa-contacts
 
-> Python library that finds attempts to move a conversation off a platform: phone numbers (digits, number words, mixed, spaced digit by digit, any digit script, keycap emoji), emails (plain and spelled out: "anna at gmail dot com", "(at)", "[dot]", arroba, собака, 艾特), and messenger handles, invitations and app links (WhatsApp, Telegram, Signal, WeChat, LINE, Instagram, Snapchat, Kik) in English, Spanish, Portuguese, Russian and Chinese. Built to stay quiet on prices, dates, order numbers. Returns targa_finding.Finding objects (label, plain value, span, confidence, reasons). Pure Python 3.10+, MIT. Install: `pip install targa-contacts`. Import: `import targa_contacts as tc`. Port of the Rust crate targa-contacts with identical output.
+> Python library that finds attempts to move a conversation off a platform: phone numbers (digits, number words, mixed, spaced digit by digit, any digit script, keycap emoji), emails (plain and spelled out: "sampleuser at gmail dot com", "(at)", "[dot]", arroba, собака, 艾特), and messenger handles, invitations and app links (WhatsApp, Telegram, Signal, WeChat, LINE, Instagram, Snapchat, Kik) in English, Spanish, Portuguese, Russian and Chinese. Built to stay quiet on prices, dates, order numbers. Returns targa_finding.Finding objects (label, plain value, span, confidence, reasons). Pure Python 3.10+, MIT. Install: `pip install targa-contacts`. Import: `import targa_contacts as tc`. Port of the Rust crate targa-contacts with identical output.
 
 ## When to use it
 
@@ -20,9 +20,9 @@ It does not validate phone numbers (no numbering plans) and reads one string at 
 ```python
 import targa_contacts as tc
 
-found = tc.find("call me on nine one two 555 0100 or anna (at) gmail (dot) com")
+found = tc.find("call me on nine one two 555 0100 or sampleuser (at) gmail (dot) com")
 [(f.label, f.value, f.confidence.value) for f in found]
-# [('phone', '9125550100', 'high'), ('email', 'anna@gmail.com', 'high')]
+# [('phone', '9125550100', 'high'), ('email', 'sampleuser@gmail.com', 'high')]
 
 tc.find("加我微信 abc_123")[0].label          # 'wechat'
 tc.find("order 4471902288317 ships on 2026-12-11 for $1,299.00")   # []

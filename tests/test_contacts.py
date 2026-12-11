@@ -12,12 +12,12 @@ def found(text, **options):
 
 
 def test_readme_example():
-    text = "call me on nine one two 555 0100 or anna (at) gmail (dot) com"
+    text = "call me on nine one two 555 0100 or sampleuser (at) gmail (dot) com"
     f = tc.find(text)
     assert (f[0].label, f[0].value, f[0].confidence) == ("phone", "9125550100", tc.Confidence.HIGH)
     assert f[0].has_reason("mixed_digits_and_words")
     assert text[f[0].span.start : f[0].span.end] == "nine one two 555 0100"
-    assert (f[1].label, f[1].value) == ("email", "anna@gmail.com")
+    assert (f[1].label, f[1].value) == ("email", "sampleuser@gmail.com")
     assert f[0].kind is tc.Kind.CONTACT
     found_ = tc.find("加我微信 abc_123")
     assert (found_[0].label, found_[0].value) == ("wechat", "abc_123")
@@ -44,12 +44,12 @@ def test_phones(text, value, confidence):
 
 
 def test_emails_and_apps():
-    assert found("anna at gmail dot com") == [("email", "anna@gmail.com")]
-    assert found("anna [at] gmail [dot] com") == [("email", "anna@gmail.com")]
+    assert found("sampleuser at gmail dot com") == [("email", "sampleuser@gmail.com")]
+    assert found("sampleuser [at] gmail [dot] com") == [("email", "sampleuser@gmail.com")]
     assert found("my tg is @name") == [("telegram", "name")]
     assert found("add me on whatsapp") == [("whatsapp", "")]
     assert found("wa.me/19125550100") == [("whatsapp", "19125550100")]
-    assert found("look up @quiet_harbor") == [("handle", "quiet_harbor")]
+    assert found("look up @quiet_harbor_demo") == [("handle", "quiet_harbor_demo")]
     assert found("see you at the dot com party at nine") == []
 
 
@@ -63,7 +63,7 @@ def test_spans_count_code_points():
 
 
 def test_findings_sorted_and_never_overlap():
-    text = "wa: +1 912 555 0100, mail anna@gmail.com, tg @anna_92, call 912-555-0177"
+    text = "wa: +1 912 555 0100, mail sampleuser@gmail.com, tg @demo_92, call 912-555-0177"
     out = tc.find(text)
     assert [f.span.start for f in out] == sorted(f.span.start for f in out)
     for a, b in zip(out, out[1:]):
@@ -71,11 +71,11 @@ def test_findings_sorted_and_never_overlap():
 
 
 def test_options():
-    text = "anna@example.org or +1 912 555 0100"
+    text = "sampleuser@example.org or +1 912 555 0100"
     out = tc.find_with(text, tc.Options(emails=False, min_confidence=tc.Confidence.MEDIUM))
     assert [f.value for f in out] == ["+19125550100"]
     assert found("wa: +1 912 555 0100", messengers=False) == [("phone", "+19125550100")]
-    assert found("@anna_92", handles=False) == []
+    assert found("@demo_92", handles=False) == []
     assert tc.Options(min_confidence="high").min_confidence is tc.Confidence.HIGH
     with pytest.raises(dataclasses.FrozenInstanceError):
         tc.Options().phones = False  # type: ignore[misc]
